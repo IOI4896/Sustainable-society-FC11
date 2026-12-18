@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMU RefillMap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="h-[100dvh] flex flex-col bg-gray-100 overflow-hidden font-sans">
+
+  <!-- Top Header -->
+  <header class="bg-blue-700 text-white px-4 py-3 shadow flex justify-between items-center z-10">
+    <div>
+      <h1 class="text-lg font-bold">MMU RefillMap</h1>
+      <p class="text-xs text-blue-200">Tap a building pin to view floors</p>
+    </div>
+    <div id="live-counter" class="bg-blue-900 px-3 py-1 rounded-full text-sm font-semibold">
+      0/0 Working
+    </div>
+  </header>
+
+  <!-- Location Filter Bar -->
+  <nav id="filter-bar" class="bg-white px-3 py-2 shadow-sm flex gap-2 overflow-x-auto whitespace-nowrap z-10">
+    <button data-filter="All" class="filter-btn bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-medium">All</button>
+    <button data-filter="Working" class="filter-btn bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">Has Water</button>
+    <button data-filter="FCI" class="filter-btn bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">FCI</button>
+    <button data-filter="FCM" class="filter-btn bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">FCM</button>
+    <button data-filter="FAIE" class="filter-btn bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">FAIE</button>
+    <button data-filter="FOM" class="filter-btn bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">FOM</button>
+    <button data-filter="CLC" class="filter-btn bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">CLC</button>
+    <button data-filter="Others" class="filter-btn bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">Others</button>
+    <button data-filter="Hostels" class="filter-btn bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">Hostels</button>
+  </nav>
+
+  <!-- Main Map Area -->
+  <main id="map" class="flex-1 w-full z-0"></main>
+
+  <!-- Bottom Building Card (Hidden by default) -->
+  <section id="building-card" class="hidden fixed bottom-4 left-4 right-4 max-w-md mx-auto bg-white rounded-2xl shadow-2xl border border-gray-200 p-4 z-20">
+    <!-- Card Header -->
+    <div class="flex justify-between items-start mb-2">
+      <div>
+        <span id="card-faculty" class="text-xs font-bold uppercase text-blue-600">FCI</span>
+        <h2 id="card-title" class="text-base font-bold text-gray-900">Building Name</h2>
+      </div>
+      <button id="close-card-btn" class="text-gray-400 hover:text-gray-700 text-lg font-bold px-2">✕</button>
+    </div>
+
+    <!-- Floor Tabs -->
+    <div id="floor-tabs" class="flex gap-2 mb-3 overflow-x-auto"></div>
+
+    <!-- Selected Floor Details -->
+    <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+      <img id="floor-photo" src="" alt="Dispenser photo" class="w-full h-36 object-cover rounded-lg mb-2 bg-gray-200" />
+
+      <div class="flex justify-between items-center mb-1">
+        <span id="floor-location" class="text-xs font-semibold text-gray-700">Floor</span>
+        <span id="floor-status-badge" class="text-xs px-2.5 py-0.5 rounded-full font-bold">Working</span>
+      </div>
+
+      <!-- Peak-Hour Advisory -->
+      <p id="floor-peak-info" class="text-xs text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-lg mb-3">
+        Peak hours: 12:00 PM - 2:00 PM
+      </p>
+
+      <!-- Status Update Buttons -->
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="changeFloorStatus('working')" class="py-1.5 rounded-lg text-xs font-semibold text-white bg-green-600 hover:bg-green-700">
+          Working
+        </button>
+        <button onclick="changeFloorStatus('low')" class="py-1.5 rounded-lg text-xs font-semibold text-white bg-yellow-500 hover:bg-yellow-600">
+          Low Water
+        </button>
+        <button onclick="changeFloorStatus('empty')" class="py-1.5 rounded-lg text-xs font-semibold text-white bg-red-600 hover:bg-red-700">
+          Empty / Broken
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Load Scripts in Order -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="ui.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
