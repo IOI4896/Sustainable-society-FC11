@@ -71,6 +71,11 @@ function renderBuildingCard() {
   const badgeEl = document.getElementById('floor-status-badge');
   badgeEl.textContent = statusStyle.label;
   badgeEl.className = `text-xs px-2.5 py-0.5 rounded-full font-bold ${statusStyle.badgeClass}`;
+
+  const updatedEl = document.getElementById('floor-last-updated');
+  updatedEl.textContent = currentFloor.lastUpdated
+    ? `Last verified: ${new Date(currentFloor.lastUpdated).toLocaleString()}`
+    : 'Not verified yet';
 }
 
 // Setup filter bar and close button events
